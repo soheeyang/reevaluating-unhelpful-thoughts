@@ -33,7 +33,10 @@ class HFMultimodalLM(HFLM):
     An abstracted Hugging Face model class for multimodal LMs like Llava and Idefics.
     """
 
-    AUTO_MODEL_CLASS = transformers.AutoModelForVision2Seq
+    # transformers 5 removed AutoModelForVision2Seq; AutoModelForImageTextToText replaces it.
+    AUTO_MODEL_CLASS = getattr(
+        transformers, "AutoModelForVision2Seq", None
+    ) or getattr(transformers, "AutoModelForImageTextToText")
     MULTIMODAL = True  # flag to indicate, for now, that this model type can run multimodal requests
 
     def __init__(
